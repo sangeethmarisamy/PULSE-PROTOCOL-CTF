@@ -147,3 +147,11 @@ This challenge demonstrated how PHP type juggling and MD5 magic hashes can lead 
 By examining the HTML source, identifying the MD5 hint, reproducing the comparison behavior locally, and testing the authentication endpoint, I successfully retrieved the flag.
 
 **Challenge Status: SOLVED**
+## AI Usage Disclosure
+
+AI assistance was used for challenge analysis, technical explanations, debugging, and writeup preparation.
+
+**AI Tool:** ChatGPT  
+**Conversation Reference:** https://chatgpt.com/share/6b255f0e-4d88-83e8-b6bf-51dd7540280f
+
+Only chat-based AI assistance was used. No agentic AI tools were used.
