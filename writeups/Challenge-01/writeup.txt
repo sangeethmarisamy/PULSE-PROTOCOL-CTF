@@ -1,0 +1,148 @@
+# Shaastra CTF 2027 – Git World
+
+**Category:** OSINT\
+**Challenge:** Git World\
+**Difficulty:** Beginner\
+**Flag Format:** `Shaastra{...}`
+
+## 1. Challenge Description
+
+The challenge provided a ZIP archive containing a Git repository. The objective was to investigate the repository's commit history and multiple branches to recover a hidden flag.
+
+
+
+The latest file contents did not reveal the complete flag, so Git history had to be examined.
+
+## 2. Extracting the Repository
+
+First, I extracted the ZIP archive:
+```
+unzip small_folder.zip
+cd gitquestion
+```
+
+I checked the current file:
+```
+cat msg.txt
+```
+
+The latest version contained only a welcome message and did not reveal the flag.
+
+## 3. Inspecting Git History
+
+I listed all commits:
+```
+git log --all --oneline --decorate --graph
+```
+
+This revealed multiple commits and two branches:
+
+- `master`
+- `side`
+
+I then inspected the commit messages and authors:
+```
+git log --all --format="%h | %s | %an"
+```
+
+The fourth commit contained an interesting author name:
+```
+ster_!n
+```
+
+This became an important clue for locating the second flag fragment.
+
+## 4. Recovering the First Fragment
+
+I searched all reachable Git history for the flag prefix:
+```
+git rev-list --all | while read commit; do
+    git grep -n -i "Shaastra{" "$commit"
+done
+```
+
+The search revealed:
+```
+Shaastra{m@
+```
+
+This was the first fragment of the flag.
+
+## 5. Finding the Second Fragment
+
+I inspected the fourth commit:
+```
+git show 5f1fc36
+```
+
+The commit contained the message:
+```
+This Commit helps you find 2nd part of flag
+```
+
+I checked its author information:
+```
+git show -s --format=full 5f1fc36
+```
+
+The author was:
+```
+ster_!n
+```
+
+Using the commit's explicit clue, I identified `ster_!n` as the likely second fragment.
+
+## 6. Finding the Final Fragment
+
+I inspected the branches and their commits:
+```
+git branch -a
+git show side
+```
+
+The `side` branch introduced a file named `flag.txt`.
+
+
+
+Its contents were:
+```
+And here is the last part: _g1t_commit}
+```
+
+This revealed the final fragment:
+```
+_g1t_commit}
+```
+
+## 7. Final Flag Assembly
+
+Combining the three fragments in order:
+
+| Fragment | Value          | Source                      |
+| -------- | -------------- | --------------------------- |
+| First    | `Shaastra{m@`  | Historical `msg.txt`        |
+| Second   | `ster_!n`      | Fourth commit author        |
+| Third    | `_g1t_commit}` | `flag.txt` on `side` branch |
+
+**Recovered candidate flag:**
+```
+Shaastra{m@ster_!n_g1t_commit}
+```
+
+## 8. Conclusion
+
+This challenge demonstrated the importance of inspecting Git history instead of relying only on the latest version of a file.
+
+
+
+Useful Git commands learned:
+
+- `git log` – Inspect commit history.
+- `git branch -a` – List branches.
+- `git show` – Inspect commits and changes.
+- `git grep` – Search historical repository content.
+- `git rev-list --all` – List commits reachable from all references.
+- `git cat-file` – Inspect Git objects.
+
+**Note:** The second fragment was inferred from the commit author's name and the commit's clue. The assembled flag should be considered confirmed only after successful submission on the CTF platform.
+
